@@ -1,0 +1,24 @@
+{
+  "name": "overthrow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A free, cooperative standard-deck card game for 1-4 players in the browser, with online lobbies.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "peerjs": "^1.5.5"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
