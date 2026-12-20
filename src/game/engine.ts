@@ -406,7 +406,7 @@ function enemyAttacks(state: GameState, rec: Recorder) {
   const jesterLeft = !!state.solo && state.solo.jestersLeft > 0;
   if (handValue < amount && !jesterLeft) {
     rec.push([{ k: 'attack', p: p.id, amount, raw }], 800);
-    lose(state, rec, `${p.name} could not survive ${amount} damage (hand worth ${handValue}).`);
+    lose(state, rec, `${p.name} could not survive ${amount} damage.`);
     return;
   }
   rec.push([{ k: 'attack', p: p.id, amount, raw }], 500);
@@ -448,7 +448,7 @@ function doSoloJester(state: GameState, rec: Recorder, player: PlayerState, isCu
   if (state.phase === 'discard') {
     const value = cardsValue(player.hand);
     if (value < state.pendingDamage && state.solo.jestersLeft === 0) {
-      lose(state, rec, `${player.name} could not survive ${state.pendingDamage} damage (hand worth ${value}).`);
+      lose(state, rec, `${player.name} could not survive ${state.pendingDamage} damage.`);
     }
   } else if (player.hand.length === 0 && state.solo.jestersLeft === 0) {
     lose(state, rec, `${player.name} has no cards left to play.`);

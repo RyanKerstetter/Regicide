@@ -1,5 +1,7 @@
 import { card, numberCards, royalCards, type CardId } from '../game/cards';
 import { procedural } from './svgCards';
+import { themed } from './themedCards';
+import { pixel } from './pixelCards';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -37,6 +39,42 @@ export const CARD_PACKS: CardPack[] = [
     back: () => procedural.gildedBack(350),
   },
   {
+    id: 'usurper',
+    name: "Usurper's Court",
+    blurb: 'Midnight cards; faceless royals with glowing eyes under cracked crowns. Drawn in code for this game.',
+    credit: 'Drawn in code for Overthrow',
+    license: 'original art',
+    aspect: 1.4,
+    radius: 0.056,
+    faceBg: 'transparent',
+    face: (id) => themed.usurperFace(id, 350),
+    back: () => themed.usurperBack(350),
+  },
+  {
+    id: 'glass',
+    name: 'Cathedral Glass',
+    blurb: 'Leaded stained glass; every royal glows in its own rose window. Drawn in code for this game.',
+    credit: 'Drawn in code for Overthrow',
+    license: 'original art',
+    aspect: 1.4,
+    radius: 0.056,
+    faceBg: 'transparent',
+    face: (id) => themed.glassFace(id, 350),
+    back: () => themed.glassBack(350),
+  },
+  {
+    id: 'heraldry',
+    name: 'Heraldry',
+    blurb: 'Coats of arms in bold tinctures, chequered borders and motto scrolls. Drawn in code for this game.',
+    credit: 'Drawn in code for Overthrow',
+    license: 'original art',
+    aspect: 1.4,
+    radius: 0.056,
+    faceBg: 'transparent',
+    face: (id) => themed.heraldryFace(id, 350),
+    back: () => themed.heraldryBack(350),
+  },
+  {
     id: 'english',
     name: 'English Pattern',
     blurb: 'Traditional engraved court cards in the classic English style.',
@@ -68,16 +106,14 @@ export const CARD_PACKS: CardPack[] = [
   {
     id: 'pixel',
     name: 'Pixel Parlour',
-    blurb: 'Chunky retro pixel art, scaled up crisp.',
-    credit: 'Kenney (kenney.nl), Playing Cards Pack',
-    license: 'CC0 1.0',
-    link: 'https://kenney.nl/assets/playing-cards-pack',
-    aspect: 60 / 42,
-    radius: 0.07,
-    pixelated: true,
+    blurb: 'Chunky retro pixel art with big, bold corners. Drawn in code for this game.',
+    credit: 'Drawn in code for Overthrow',
+    license: 'original art',
+    aspect: 1.4,
+    radius: 0.04,
     faceBg: 'transparent',
-    face: (id) => asset(`pixel/${id}.png`),
-    back: () => asset('pixel/back.png'),
+    face: (id) => pixel.face(id),
+    back: () => pixel.back(),
   },
   {
     id: 'clarity',

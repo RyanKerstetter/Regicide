@@ -13,10 +13,11 @@ Badgers From Mars, and it uses none of their artwork.
 
 - **Solo or 2–4 players online.** Hosting gives you a room code. Friends type the code on
   the main menu, or open the invite link (the address-bar URL, `…/?room=CODE`).
-- **Five card styles**, switchable at any time in Options: Gilded Court, English Pattern,
-  Classic Vector, Pixel Parlour and Clarity (four-colour suits).
-- **Six table backgrounds**, also switchable: Throne Hall, Tavern Table, Card Room Felt,
-  Royal Velvet, Ruined Keep and Midnight Siege.
+- **Eight card styles**, switchable at any time in Options: Clarity (four-colour suits),
+  Usurper's Court, Cathedral Glass, Heraldry, Gilded Court, English Pattern, Classic Vector
+  and Pixel Parlour.
+- **Seven table backgrounds**, also switchable: Card Room Felt, Jester's Motley, Gilded
+  Lattice, Banner Chevrons, Court Tiles, Throne Rays and Crowned Damask.
 - **Animated cards.** Cards fly in from the deck when you draw, lift and straighten when you
   hover, and fly to the table when you play. Your hand fans along a curve.
 - **Table information:** each ally's card count and whose turn it is, a damage preview
@@ -122,8 +123,8 @@ next. In solo play you instead get two Joker powers, each of which refills your 
   points at image files in `public/assets/cards/<name>/` (named like `10H.webp`, `QS.webp`,
   `X1.webp` for the Jokers) or draws its cards in code, as `src/packs/svgCards.ts` does.
   Set `aspect` (height ÷ width) and `radius` to match the art.
-- **Background:** add an entry to `BACKGROUNDS` in `src/packs/backgrounds.ts`, with an image
-  in `public/assets/backgrounds/` or a CSS gradient.
+- **Background:** add an entry to `BACKGROUNDS` in `src/packs/backgrounds.ts`, drawn
+  as CSS gradients or a small SVG tile, as the existing ones are.
 
 Both menus build themselves from those lists, so a new entry shows up in Options
 automatically.
@@ -139,7 +140,7 @@ src/
   ui/table/  table layout, animated card layer, HUD and effects
   styles/    all CSS
 tests/       rules-engine tests, including thousands of randomly played games
-public/assets/  card and background images
+public/assets/  card images
 ```
 
 ## Credits and licences
@@ -148,15 +149,11 @@ public/assets/  card and background images
 | --- | --- | --- |
 | English Pattern card faces | Dmitry Fomin, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:English_pattern_playing_cards_deck.svg) | CC0 1.0 |
 | Classic Vector card faces | Byron Knoll, [Vector Playing Cards](https://github.com/notpeter/Vector-Playing-Cards) | Public domain |
-| Pixel Parlour cards | [Kenney](https://kenney.nl/assets/playing-cards-pack), Playing Cards Pack | CC0 1.0 |
-| Throne Hall | "Old Hall" by Sergej Majboroda, [Poly Haven](https://polyhaven.com/a/old_hall) | CC0 1.0 |
-| Ruined Keep | "Bellapais Abbey Ruins" by Jarod Guest & Dimitrios Savva, [Poly Haven](https://polyhaven.com/a/bellapais_abbey_ruins) | CC0 1.0 |
-| Tavern Table | "Wood Table 001" by Dimitrios Savva & Rico Cilliers, [Poly Haven](https://polyhaven.com/a/wood_table_001) | CC0 1.0 |
-| Royal Velvet | "Velour Velvet" by colormass & Rico Cilliers, [Poly Haven](https://polyhaven.com/a/velour_velvet) | CC0 1.0 |
 | Cinzel, Inter fonts | via [Fontsource](https://fontsource.org/) | SIL Open Font License 1.1 |
 | PeerJS | [peers/peerjs](https://github.com/peers/peerjs) | MIT |
 
-The Gilded Court and Clarity cards, the card backs and Jokers used with the English and
-Classic faces, and the Card Room Felt and Midnight Siege backgrounds are original art
+The Clarity, Usurper's Court, Cathedral Glass, Heraldry, Pixel Parlour and Gilded Court cards, the card
+backs and Jokers used with the English and Classic faces, and all of the backgrounds are
+original art
 created for this project in code. The Credits screen in the game lists the same
 information.

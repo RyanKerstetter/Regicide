@@ -96,7 +96,7 @@ export function computeGeometry(W: number, H: number, aspect: number, opponents:
     const enemyScale = 1.2;
     const pileScale = 0.78;
     const playedScale = 0.6;
-    const panelW = 266; // action panel + margin, bottom-right
+    const panelW = 296; // action panel (280px) + margin, bottom-right
     const regionL = n > 0 ? 150 : 8;
     const cx = (regionL + (W - panelW)) / 2;
     const enemy = { x: cx, y: 52 + (ch * enemyScale) / 2 };

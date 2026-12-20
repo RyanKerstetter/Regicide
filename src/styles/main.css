@@ -1606,17 +1606,17 @@ a {
 }
 
 .seat.current {
-  border-color: var(--pc);
-  box-shadow: 0 0 0 1px var(--pc), 0 0 26px color-mix(in srgb, var(--pc) 55%, transparent), var(--shadow);
+  border-color: color-mix(in srgb, var(--pc) 75%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 22%, transparent), var(--shadow);
 }
 
 .seat.current .avatar {
-  animation: avatar-pulse 1.8s ease-in-out infinite;
+  animation: avatar-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes avatar-pulse {
   50% {
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5), 0 0 0 4px var(--pc), 0 0 22px 6px var(--pc);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5), 0 0 0 4px var(--pc), 0 0 8px 1px color-mix(in srgb, var(--pc) 60%, transparent);
   }
 }
 
@@ -1729,8 +1729,8 @@ a {
 }
 
 .my-seat.current {
-  border-color: var(--pc);
-  box-shadow: 0 0 0 1px var(--pc), 0 0 24px color-mix(in srgb, var(--pc) 50%, transparent), var(--shadow);
+  border-color: color-mix(in srgb, var(--pc) 75%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pc) 22%, transparent), var(--shadow);
 }
 
 .you-tag {
@@ -1818,11 +1818,6 @@ a {
   text-shadow: 0 1px 3px #000, 0 0 10px #000;
 }
 
-.banner.my-turn .banner-hint {
-  color: var(--gold-2);
-  font-weight: 600;
-}
-
 /* The result card repeats the final message; don't show it twice. */
 .table-screen:has(.overlay-card.result) .banner {
   opacity: 0;
@@ -1844,7 +1839,7 @@ a {
 }
 
 .action-panel.mine {
-  border-color: rgba(232, 193, 112, 0.55);
+  border-color: rgba(232, 193, 112, 0.35);
 }
 
 .ap-title {
@@ -1868,90 +1863,23 @@ a {
   border-radius: 50%;
 }
 
-.ap-hint {
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-
-.ap-error {
-  font-size: 0.86rem;
-  color: #ffaaa4;
-}
-
-.ap-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 8px;
-  border-radius: 99px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.chip-atk {
-  background: rgba(255, 140, 120, 0.16);
-  color: #ffc2b5;
-}
-
-.chip-H {
-  background: rgba(255, 107, 129, 0.15);
-}
-
-.chip-D {
-  background: rgba(255, 160, 92, 0.15);
-}
-
-.chip-C {
-  background: rgba(111, 224, 162, 0.15);
-}
-
-.chip-S {
-  background: rgba(157, 180, 255, 0.15);
-}
-
-.chip-blocked {
-  text-decoration: line-through;
-  opacity: 0.6;
-}
-
-.ap-outcome {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.ap-outcome.good {
-  color: #b6f5d4;
-}
-
-.ap-outcome.bad {
-  color: #ffaaa4;
-}
-
+/* Joker · Pass · Attack (or Joker · Discard) always sit on one line. */
 .ap-buttons {
   display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.ap-buttons .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
 }
 
 .ap-buttons .btn-primary,
 .ap-buttons .btn-danger {
-  flex: 1;
+  flex-grow: 1.6;
 }
 
 .meter {
@@ -2117,18 +2045,6 @@ a {
   box-shadow: 0 0 30px rgba(170, 110, 255, 0.6);
 }
 
-.overlay-icon.crown {
-  background: radial-gradient(circle, #ffe7a0, #c58a28);
-  color: #3a2308;
-  box-shadow: 0 0 40px rgba(255, 210, 110, 0.7);
-}
-
-.overlay-icon.skull {
-  background: radial-gradient(circle, #6b2a2a, #2a0c0c);
-  color: #ffb3ae;
-  box-shadow: 0 0 30px rgba(200, 60, 60, 0.5);
-}
-
 .choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
@@ -2163,82 +2079,53 @@ a {
   color: var(--muted);
 }
 
+/* End screen: title, one line, two buttons, two links. */
+.overlay-card.result {
+  width: min(360px, calc(100vw - 32px));
+  padding: 22px 22px 14px;
+}
+
 .result.won {
-  border-color: rgba(232, 193, 112, 0.7);
-  box-shadow: 0 0 60px rgba(232, 193, 112, 0.3), var(--shadow);
+  border-color: rgba(232, 193, 112, 0.6);
 }
 
 .result.lost {
-  border-color: rgba(240, 96, 93, 0.5);
+  border-color: rgba(240, 96, 93, 0.45);
 }
 
-.result-reason {
-  font-size: 1rem;
+.result.lost h2 {
+  color: #ffb3ae;
 }
 
-.result-stats {
+.overlay-card .result-line {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+}
+
+.result-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.result-actions .btn {
+  flex: 1 1 0;
+}
+
+.result-links {
   display: flex;
   justify-content: center;
-  gap: 26px;
-  margin: 4px 0 20px;
+  gap: 14px;
+  margin-top: 10px;
 }
 
-.result-stats div {
-  display: flex;
-  flex-direction: column;
-}
-
-.result-stats b {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  color: var(--text);
-}
-
-.result-stats span {
-  font-size: 0.75rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.medal {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 auto 16px;
-  padding: 8px 16px;
-  border-radius: 99px;
-  font-weight: 800;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.medal small {
-  width: 100%;
-  font-weight: 500;
-  opacity: 0.8;
-}
-
-.medal-gold {
-  background: linear-gradient(180deg, #ffe9a6, #d6a23d);
-  color: #3a2308;
-}
-
-.medal-silver {
-  background: linear-gradient(180deg, #f4f6fa, #a9b2c3);
-  color: #23262e;
-}
-
-.medal-bronze {
-  background: linear-gradient(180deg, #f2c19a, #b06a35);
-  color: #2e1606;
-}
-
+/* Shown after "View table". Centred with the `translate` property rather than `transform`,
+   so the shared .btn:hover lift (a transform) can't knock it sideways out from under the
+   cursor. Sits just above the hand, clear of seats and the enemy. */
 .result-pill {
   position: absolute;
-  top: 70px;
   left: 50%;
-  transform: translateX(-50%);
+  bottom: calc(100% - var(--hand-top) + 18px);
+  translate: -50% 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -2616,10 +2503,6 @@ a {
   gap: 6px;
 }
 
-.table-screen.compact .action-panel .ap-hint {
-  display: none;
-}
-
 .table-screen.compact .action-panel:not(.mine) {
   display: none;
 }
@@ -2667,11 +2550,6 @@ a {
 
 .table-screen.compact .banner-hint {
   font-size: 0.8rem;
-}
-
-/* On your own turn the action panel already says what to do. */
-.table-screen.compact .banner.my-turn .banner-hint {
-  display: none;
 }
 
 .table-screen.compact .seat {
@@ -2728,18 +2606,6 @@ a {
   top: 104px;
 }
 
-/* One row of buttons keeps the panel short on phones. */
-.table-screen.tall .ap-buttons {
-  flex-wrap: nowrap;
-  gap: 6px;
-}
-
-.table-screen.tall .ap-buttons .btn {
-  padding-left: 10px;
-  padding-right: 10px;
-  white-space: nowrap;
-}
-
 /* Short (landscape phone / squat window): panels hug the edges, opponents in a column. */
 
 .table-screen.short .action-panel {
@@ -2748,7 +2614,7 @@ a {
   top: auto;
   bottom: 8px;
   transform: none;
-  width: 250px;
+  width: 280px;
 }
 
 .table-screen.short .seat.side-column {
@@ -2775,13 +2641,9 @@ a {
 }
 
 /* Narrow desktop windows: keep the banner inside the band between the my-seat panel and the
-   action panel; on your own turn the action panel carries the instruction. */
+   action panel. */
 .table-screen.narrow .banner {
   width: max(230px, calc(100vw - 704px));
-}
-
-.table-screen.narrow .banner.my-turn .banner-hint {
-  display: none;
 }
 
 /* Narrow desktop windows: the top-centre opponent becomes a slim pill so it fits between

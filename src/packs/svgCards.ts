@@ -4,15 +4,15 @@
  */
 import { card, type CardId, type Suit } from '../game/cards';
 
-const W = 250;
-const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "'Arial Black', 'Helvetica Neue', Arial, sans-serif";
+export const W = 250;
+export const SERIF = "Georgia, 'Times New Roman', serif";
+export const SANS = "'Arial Black', 'Helvetica Neue', Arial, sans-serif";
 
 // ---------------------------------------------------------------------------
 // Shapes (each drawn in a 100 x 100 box)
 // ---------------------------------------------------------------------------
 
-function suitShape(suit: Suit, fill: string): string {
+export function suitShape(suit: Suit, fill: string): string {
   switch (suit) {
     case 'H':
       return `<path fill="${fill}" d="M50,92 C50,92 5,63 5,33 C5,17 17,7 31,7 C40,7 47,12 50,21 C53,12 60,7 69,7 C83,7 95,17 95,33 C95,63 50,92 50,92 Z"/>`;
@@ -25,12 +25,12 @@ function suitShape(suit: Suit, fill: string): string {
   }
 }
 
-function place(markup: string, cx: number, cy: number, size: number, flip = false): string {
+export function place(markup: string, cx: number, cy: number, size: number, flip = false): string {
   const s = size / 100;
   return `<g transform="translate(${cx} ${cy})${flip ? ' rotate(180)' : ''} scale(${s}) translate(-50 -50)">${markup}</g>`;
 }
 
-const EMBLEM = {
+export const EMBLEM = {
   crown: (fill: string, stroke: string, gem: string) =>
     `<g stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round">` +
     `<path fill="${fill}" d="M14,74 L8,30 L31,50 L50,16 L69,50 L92,30 L86,74 Z"/>` +
@@ -69,7 +69,7 @@ const EMBLEM = {
     `<path fill="${fill}" d="M50,4 L61,37 L96,37 L68,58 L78,92 L50,72 L22,92 L32,58 L4,37 L39,37 Z"/>`,
 };
 
-const PIPS: Record<string, [number, number][]> = {
+export const PIPS: Record<string, [number, number][]> = {
   '2': [[0.5, 0], [0.5, 1]],
   '3': [[0.5, 0], [0.5, 0.5], [0.5, 1]],
   '4': [[0, 0], [1, 0], [0, 1], [1, 1]],
@@ -81,7 +81,7 @@ const PIPS: Record<string, [number, number][]> = {
   '10': [[0, 0], [1, 0], [0.5, 1 / 6], [0, 1 / 3], [1, 1 / 3], [0, 2 / 3], [1, 2 / 3], [0.5, 5 / 6], [0, 1], [1, 1]],
 };
 
-function svgDoc(h: number, body: string, defs = ''): string {
+export function svgDoc(h: number, body: string, defs = ''): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}"><defs>${defs}</defs>${body}</svg>`;
 }
 
@@ -105,7 +105,7 @@ function pips(rank: string, suit: Suit, color: string, h: number, size: number, 
   return out;
 }
 
-function mirrored(markup: string, h: number): string {
+export function mirrored(markup: string, h: number): string {
   return markup + `<g transform="rotate(180 ${W / 2} ${h / 2})">${markup}</g>`;
 }
 

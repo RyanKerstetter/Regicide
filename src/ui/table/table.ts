@@ -2,7 +2,6 @@ import {
   card,
   cardName,
   cardsValue,
-  enemyStats,
   isRedSuit,
   sortHand,
   SUIT_NAME,
@@ -726,7 +725,6 @@ export class TableScreen {
     const current = v.current === me.id && !v.result;
     this.mySeat.classList.toggle('current', current);
     this.mySeat.style.setProperty('--pc', this.colorOf(me.id));
-    const handValue = cardsValue(v.hand);
     const avatar = h('div', { class: 'avatar' }, me.name.slice(0, 1).toUpperCase());
     const parts: HTMLElement[] = [
       avatar,
@@ -734,7 +732,7 @@ export class TableScreen {
         'div',
         { class: 'seat-body' },
         h('div', { class: 'seat-name' }, me.name, h('span', { class: 'you-tag' }, 'you')),
-        h('div', { class: 'seat-status' }, `${v.hand.length}/${v.maxHand} cards · worth ${handValue}`),
+        h('div', { class: 'seat-status' }, `${v.hand.length}/${v.maxHand} cards`),
       ),
     ];
     if (v.solo) {
@@ -753,13 +751,14 @@ export class TableScreen {
       const cur = v.players.find((p) => p.id === v.current);
       const mine = v.current === v.you;
       const rp = this.roomPlayer(v.current);
-      if (!mine && rp && !rp.connected) hint = `Waiting for ${cur?.name} to reconnect…`;
-      else if (v.phase === 'play') hint = mine ? 'Your turn: attack with a card or combo' + (v.canYield ? ', or pass.' : '.') : `${cur?.name} is planning an attack…`;
-      else if (v.phase === 'discard') hint = mine ? `Discard cards worth at least ${v.pendingDamage} to survive.` : `${cur?.name} must discard ${v.pendingDamage}…`;
-      else if (v.phase === 'jester') hint = mine ? 'Choose who takes the next turn.' : `${cur?.name} is choosing who goes next…`;
+      // On your own turn the action panel says what's happening; the banner stays quiet.
+      if (mine) hint = '';
+      else if (rp && !rp.connected) hint = `Waiting for ${cur?.name} to reconnect…`;
+      else if (v.phase === 'play') hint = `${cur?.name} is planning an attack…`;
+      else if (v.phase === 'discard') hint = `${cur?.name} must discard ${v.pendingDamage}…`;
+      else if (v.phase === 'jester') hint = `${cur?.name} is choosing who goes next…`;
     }
     this.banner.hint.textContent = hint;
-    this.banner.root.classList.toggle('my-turn', v.current === v.you && !v.result);
   }
 
   private flashBanner(text: string, tone: Tone) {
@@ -784,10 +783,7 @@ export class TableScreen {
     a.classList.toggle('mine', mine);
     if (!mine) {
       const cur = v.players.find((p) => p.id === v.current);
-      a.append(
-        h('div', { class: 'ap-title' }, h('span', { class: 'dot', style: { background: this.colorOf(v.current) } }), `${cur?.name ?? '…'}'s turn`),
-        h('div', { class: 'ap-hint' }, this.selected.size ? `Planning: ${this.selected.size} card${this.selected.size > 1 ? 's' : ''} selected` : 'Hover your cards to plan ahead.'),
-      );
+      a.append(h('div', { class: 'ap-title' }, h('span', { class: 'dot', style: { background: this.colorOf(v.current) } }), `${cur?.name ?? '…'}'s turn`));
       return;
     }
 
@@ -805,56 +801,13 @@ export class TableScreen {
               },
             },
             icon('joker'),
-            ` Use Joker (${v.solo.jestersLeft})`,
+            ' Joker',
           )
         : null;
 
     if (v.phase === 'play') {
       const sel = this.handOrder().filter((id) => this.selected.has(id));
       const pv = previewPlay(v, sel);
-      const preview = h('div', { class: 'ap-preview' });
-      if (!sel.length) {
-        const emptyHint = v.solo
-          ? 'Your hand is empty. Use a Joker to draw a fresh hand.'
-          : v.canYield
-            ? 'Your hand is empty, so all you can do is pass.'
-            : 'Your hand is empty.';
-        preview.append(
-          h(
-            'div',
-            { class: 'ap-hint' },
-            v.hand.length ? 'Select a card to attack. Combos: an Ace + any one card, or 2–4 matching cards totalling 10 or less.' : emptyHint,
-          ),
-        );
-      } else if (!pv.valid) {
-        preview.append(h('div', { class: 'ap-error' }, pv.reason ?? 'Not a valid play.'));
-      } else if (pv.jester) {
-        preview.append(h('div', { class: 'ap-hint' }, 'The Joker cancels the enemy’s immunity, skips its counterattack, and lets you choose who goes next.'));
-      } else {
-        const chips = h('div', { class: 'chips' });
-        chips.append(h('span', { class: 'chip chip-atk' }, icon('sword'), ` ${pv.attack}`));
-        for (const s of pv.active) {
-          const txt =
-            s === 'H' ? `Heal ${pv.heal}` : s === 'D' ? `Draw ${pv.draw}` : s === 'C' ? `×2 → ${pv.damage}` : `Shield ${pv.shieldGain}`;
-          chips.append(h('span', { class: `chip chip-${s}` }, suitIcon(s), ` ${txt}`));
-        }
-        if (pv.blocked) chips.append(h('span', { class: 'chip chip-blocked', title: 'The enemy is immune to this suit' }, suitIcon(pv.blocked), ' immune'));
-        preview.append(chips);
-        let outcome: HTMLElement;
-        if (pv.lethal) {
-          outcome = h('div', { class: 'ap-outcome good' }, pv.exact ? 'Exact hit! The enemy will be captured into the deck.' : 'This defeats the enemy!');
-        } else if (pv.incoming === 0) {
-          outcome = h('div', { class: 'ap-outcome good' }, `${pv.damage} damage. Your shields block the counterattack.`);
-        } else {
-          const risky = pv.handAfter < pv.incoming && !pv.active.includes('D');
-          outcome = h(
-            'div',
-            { class: `ap-outcome ${risky ? 'bad' : ''}` },
-            `${pv.damage} damage, then you take ${pv.incoming}` + (risky ? `. Your remaining hand (${pv.handAfter}) can’t cover it!` : '.'),
-          );
-        }
-        preview.append(outcome);
-      }
       const passBtn = h(
         'button',
         {
@@ -873,6 +826,8 @@ export class TableScreen {
         {
           class: 'btn btn-primary primary-action',
           disabled: busy || !pv.valid,
+          // Why a selection can't be played shows only as a hover tooltip.
+          title: sel.length && !pv.valid ? (pv.reason ?? 'Not a valid play.') : '',
           onClick: () => {
             this.selected.clear();
             this.hoverId = null;
@@ -880,9 +835,9 @@ export class TableScreen {
           },
         },
         icon('sword'),
-        pv.valid ? (pv.jester ? ' Play Joker' : ` Attack ${pv.attack}`) : ' Attack',
+        ' Attack',
       );
-      a.append(h('div', { class: 'ap-title' }, 'Your turn'), preview, h('div', { class: 'ap-buttons' }, soloBtn(), passBtn, playBtn));
+      a.append(h('div', { class: 'ap-title' }, 'Your turn'), h('div', { class: 'ap-buttons' }, soloBtn(), passBtn, playBtn));
       return;
     }
 
@@ -890,7 +845,6 @@ export class TableScreen {
       const sel = [...this.selected];
       const value = cardsValue(sel);
       const need = v.pendingDamage;
-      const handValue = cardsValue(v.hand);
       const pct = Math.min(100, (value / need) * 100);
       const btn = h(
         'button',
@@ -902,11 +856,10 @@ export class TableScreen {
             this.send({ type: 'discard', cards: sel });
           },
         },
-        value >= need ? `Discard ${sel.length} card${sel.length === 1 ? '' : 's'}` : `Need ${need - value} more`,
+        'Discard',
       );
       a.append(
         h('div', { class: 'ap-title danger' }, icon('shield'), ` Take ${need} damage`),
-        h('div', { class: 'ap-hint' }, handValue < need ? 'Your hand can’t absorb this hit. Use a Joker!' : `Select cards from your hand worth at least ${need}.`),
         h('div', { class: 'meter' }, h('div', { class: `meter-fill ${value >= need ? 'ok' : ''}`, style: { width: `${pct}%` } }), h('span', null, `${value} / ${need}`)),
         h('div', { class: 'ap-buttons' }, soloBtn(), btn),
       );
@@ -914,7 +867,7 @@ export class TableScreen {
     }
 
     if (v.phase === 'jester') {
-      a.append(h('div', { class: 'ap-title' }, icon('joker'), ' Joker played'), h('div', { class: 'ap-hint' }, 'Choose who takes the next turn.'));
+      a.append(h('div', { class: 'ap-title' }, icon('joker'), ' Joker played'));
       return;
     }
     a.append(h('div', { class: 'ap-title' }, 'Resolving…'));
@@ -1020,40 +973,33 @@ export class TableScreen {
         'button',
         { class: 'btn result-pill', onClick: () => { this.resultDismissed = false; this.renderOverlay(); } },
         won ? icon('crown') : icon('skull'),
-        won ? ' Victory: show results' : ' Defeat: show results',
+        ' Show results',
       );
     }
     const isHost = this.session.isHost;
     const offline = !!this.room?.offline;
-    const buttons: HTMLElement[] = [];
-    if (isHost) {
-      buttons.push(h('button', { class: 'btn btn-primary', onClick: () => this.session.start() }, icon('refresh'), ' Play again'));
-      if (!offline) buttons.push(h('button', { class: 'btn', onClick: () => this.session.backToLobby() }, icon('users'), ' Back to lobby'));
-    } else {
-      buttons.push(h('div', { class: 'waiting-note' }, 'Waiting for the host to start another round…'));
-    }
-    buttons.push(h('button', { class: 'btn btn-ghost', onClick: () => { this.resultDismissed = true; this.renderOverlay(); } }, 'View table'));
-    buttons.push(h('button', { class: 'btn btn-ghost', onClick: () => this.host.leave() }, icon('door'), ' Leave'));
-
-    const medal = r.tier
-      ? h('div', { class: `medal medal-${r.tier}` }, icon('star'), ` ${r.tier[0].toUpperCase() + r.tier.slice(1)} victory`, h('small', null, r.tier === 'gold' ? 'No Jokers used' : r.tier === 'silver' ? '1 Joker used' : '2 Jokers used'))
-      : null;
-    const enemy = v.enemy ? enemyStats(v.enemy.card) : null;
+    const tier = r.tier ? `${r.tier[0].toUpperCase()}${r.tier.slice(1)} victory.` : null;
+    const line = won ? (tier ?? 'All 12 royals defeated.') : `${r.reason} ${r.defeated}/12 royals defeated.`;
+    const actions = isHost
+      ? h(
+          'div',
+          { class: 'result-actions' },
+          h('button', { class: 'btn btn-primary', onClick: () => this.session.start() }, 'Play again'),
+          offline ? null : h('button', { class: 'btn', onClick: () => this.session.backToLobby() }, 'Lobby'),
+        )
+      : h('div', { class: 'waiting-note' }, 'Waiting for the host…');
     return h(
       'div',
       { class: `overlay-card result panel pop-in ${won ? 'won' : 'lost'}` },
-      h('div', { class: `overlay-icon ${won ? 'crown' : 'skull'}` }, icon(won ? 'crown' : 'skull')),
-      h('h2', null, won ? 'The Court Has Fallen!' : 'Defeated'),
-      h('p', { class: 'result-reason' }, won ? 'Every royal has been overthrown. Long live the rebellion!' : r.reason),
-      medal,
+      h('h2', null, won ? 'Victory' : 'Defeated'),
+      h('p', { class: 'result-line' }, line),
+      actions,
       h(
         'div',
-        { class: 'result-stats' },
-        h('div', null, h('b', null, `${r.defeated}/12`), h('span', null, 'royals defeated')),
-        h('div', null, h('b', null, String(v.players.length)), h('span', null, v.players.length === 1 ? 'player' : 'players')),
-        !won && v.enemy && enemy ? h('div', null, h('b', null, `${Math.max(0, enemy.hp - v.enemy.damage)}`), h('span', null, `HP left on the ${cardName(v.enemy.card).replace(/ of .*/, '')}`)) : null,
+        { class: 'result-links' },
+        h('button', { class: 'link-btn', onClick: () => { this.resultDismissed = true; this.renderOverlay(); } }, 'View table'),
+        h('button', { class: 'link-btn', onClick: () => this.host.leave() }, 'Leave'),
       ),
-      h('div', { class: 'row-center wrap' }, buttons),
     );
   }
 
