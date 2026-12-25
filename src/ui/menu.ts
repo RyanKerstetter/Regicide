@@ -130,7 +130,7 @@ export class MenuScreen {
         'div',
         { class: 'menu-hero' },
         this.fan,
-        h('div', { class: 'logo' }, h('h1', null, 'Overthrow'), h('p', { class: 'tagline' }, 'A cooperative card siege for 1–4 players')),
+        h('div', { class: 'logo' }, h('h1', null, 'Regicide'), h('p', { class: 'tagline' }, 'A cooperative card siege for 1–4 players')),
       ),
       h('div', { class: 'menu-panel panel' }, panelBody),
       h(

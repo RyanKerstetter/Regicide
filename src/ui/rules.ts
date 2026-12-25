@@ -117,7 +117,7 @@ export function openCredits() {
       h(
         'p',
         { class: 'lead' },
-        'Overthrow is a fan-made, free browser card game played with a standard deck. Its rules follow the cooperative standard-deck design popularised by the game Regicide (Badgers From Mars). This project is not affiliated with or endorsed by them.',
+        'This is a free, fan-made browser version of Regicide, the cooperative card game by Badgers From Mars, played with a standard deck. It is not affiliated with or endorsed by them.',
       ),
       h('h3', null, 'Card art'),
       h('ul', null, CARD_PACKS.map((p) => h('li', null, h('b', null, p.name), `: ${p.credit} (${p.license})`, p.link ? [' · ', h('a', { href: p.link, target: '_blank', rel: 'noopener' }, 'source')] : null))),

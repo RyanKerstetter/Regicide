@@ -62,7 +62,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'felt',
     name: 'Card Room Felt',
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: 'radial-gradient(ellipse at 50% 40%, #2f9464, #0c3424)',
     image: `${NOISE}, radial-gradient(ellipse 80% 75% at 50% 42%, #2a8a5c 0%, #1a6544 45%, #0a2c1e 100%)`,
@@ -71,7 +71,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'harlequin',
     name: "Jester's Motley",
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: `${HARLEQUIN} center/26px 36px`,
     image: `${GLOW}, ${HARLEQUIN} center/80px 112px`,
@@ -80,7 +80,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'lattice',
     name: 'Gilded Lattice',
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: `${LATTICE} center/24px 24px`,
     image: `${GLOW}, ${LATTICE} center/64px 64px`,
@@ -89,7 +89,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'chevron',
     name: 'Banner Chevrons',
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: `${CHEVRON} center/24px 16px`,
     image: `${GLOW}, ${CHEVRON} center/60px 40px`,
@@ -98,7 +98,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'checks',
     name: 'Court Tiles',
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: 'repeating-conic-gradient(#1d1531 0 25%, #2a1f45 0 50%) center/20px 20px',
     image: `${GLOW}, repeating-conic-gradient(#1b142e 0 25%, #241a3c 0 50%) center/88px 88px`,
@@ -107,7 +107,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'rays',
     name: 'Throne Rays',
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: 'repeating-conic-gradient(from 0deg at 50% -20%, #44121c 0 6deg, #2c0a12 6deg 12deg)',
     image:
@@ -118,7 +118,7 @@ export const BACKGROUNDS: BackgroundPack[] = [
   {
     id: 'crowns',
     name: 'Crowned Damask',
-    credit: 'Drawn in code for Overthrow',
+    credit: 'Drawn in code for this project',
     license: 'original art',
     thumb: `${CROWNS} center/30px 30px`,
     image: `${GLOW}, ${CROWNS} center/96px 96px`,

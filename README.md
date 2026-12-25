@@ -1,13 +1,13 @@
-# Overthrow
+# Regicide
 
 A free, cooperative card game for 1–4 players that runs in the browser. Players team up to
 defeat twelve royals (four Jacks, then four Queens, then four Kings) using an ordinary
 52-card deck plus two Jokers. Online play needs no accounts and no game server: one player
 hosts a room and the others join with a four-letter code or the invite link.
 
-The rules follow the cooperative standard-deck design made popular by **Regicide**
-(Badgers From Mars). Overthrow is a fan project: it is not affiliated with or endorsed by
-Badgers From Mars, and it uses none of their artwork.
+This is a fan-made version of the cooperative card game **Regicide** by Badgers From Mars.
+It is not affiliated with or endorsed by Badgers From Mars, and it uses none of their
+artwork.
 
 ## Features
 
@@ -48,6 +48,7 @@ Other scripts:
 | `npm run typecheck` | TypeScript check with no output                |
 | `npm run build`     | Type-check, then build the static site in `dist/` |
 | `npm run preview`   | Serve the built `dist/` locally                |
+| `npm start`         | Serve the built `dist/` with the production server |
 
 ## Hosting it for free
 
@@ -60,6 +61,9 @@ works from a domain root or from a sub-folder. Any static host will do:
 - **Netlify / Cloudflare Pages:** set the build command to `npm run build` and the output
   directory to `dist`. With Netlify you can also drag the `dist/` folder onto
   app.netlify.com/drop.
+- **[Game Host](https://github.com/RyanKerstetter/Host):** on the server, run
+  `sudo gamehost add regicide https://github.com/RyanKerstetter/Regicide`. It builds the
+  game, runs `npm start`, and updates itself on every push to `main`.
 - **itch.io:** zip the *contents* of `dist/` (with `index.html` at the top level), upload
   it as an HTML game, and tick "This file will be played in the browser".
 
@@ -139,6 +143,7 @@ src/
   ui/        menu, lobby, options and rules screens
   ui/table/  table layout, animated card layer, HUD and effects
   styles/    all CSS
+server/      small static web server for `npm start`
 tests/       rules-engine tests, including thousands of randomly played games
 public/assets/  card images
 ```

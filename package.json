@@ -1,5 +1,5 @@
 {
-  "name": "overthrow",
+  "name": "regicide",
   "private": true,
   "version": "1.0.0",
   "description": "A free, cooperative standard-deck card game for 1-4 players in the browser, with online lobbies.",
@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "start": "node server/server.js",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
